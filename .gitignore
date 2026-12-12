@@ -1,0 +1,16 @@
+# Build and test output
+firmware/test/test_mission
+build/
+
+# Proteus, SolidWorks and ANSYS temporary files
+*.workspace
+*.pdsbak
+~$*
+*.SLDBAK
+*_files/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

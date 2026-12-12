@@ -1,0 +1,28 @@
+name: firmware
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  simulation-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run mission tests against the simulated arena
+        run: make -C firmware/test
+
+  build-mega:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile for Arduino Mega 2560
+        uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:mega
+          sketch-paths: firmware/fruit_harvester
+          libraries: |
+            - name: Servo
+          cli-compile-flags: |
+            - --warnings
+            - all

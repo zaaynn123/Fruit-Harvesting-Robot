@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.SLDPRT binary
+*.SLDASM binary
+*.igs binary
+*.pdsprj binary
+*.gif binary
+*.png binary
+*.mp4 binary
